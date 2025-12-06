@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waqas Ali | Founder & CEO of Logics Byte</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-white: #ffffff;
+            --light-white: #f8f9fa;
+            --dark-white: #f0f0f0;
+            --pure-black: #000000;
+            --dark-black: #111111;
+            --light-black: #333333;
+            --gold: #D4AF37;
+            --light-gold: #f4e9c9;
+            --gray: #666666;
+            --light-gray: #888888;
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --box-shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.15);
+        }
+        
+        .dark-mode {
+            --primary-white: #0a0a0a;
+            --light-white: #111111;
+            --dark-white: #1a1a1a;
+            --pure-black: #ffffff;
+            --dark-black: #f0f0f0;
+            --light-black: #cccccc;
+            --gray: #888888;
+            --light-gray: #666666;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--pure-black);
+            background-color: var(--primary-white);
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--pure-black);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--pure-black), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-light {
+            background-color: var(--light-white);
+        }
+        
+        .section-dark {
+            background-color: var(--primary-white);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--gold);
+            color: #000000;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--light-gold);
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow-gold);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--pure-black);
+            border: 2px solid var(--gold);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--primary-white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--pure-black);
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--pure-black);
+            font-weight: 500;
+        }
+        
+        .toggle-switch {
+            width: 50px;
+            height: 26px;
+            background-color: var(--dark-white);
+            border-radius: 13px;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .toggle-switch:after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background-color: var(--gold);
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: var(--transition);
+        }
+        
+        .dark-mode .toggle-switch:after {
+            transform: translateX(24px);
+        }
+        
+        .dark-mode .toggle-switch {
+            background-color: var(--light-black);
+        }
+        
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--pure-black);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--pure-black);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 200px 0 100px;
+            background: linear-gradient(to bottom, var(--primary-white), var(--light-white));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+        }
+        
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .profile-photo {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--gold), var(--light-gold));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: var(--box-shadow-gold);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .profile-photo:before {
+            content: '';
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            border-radius: 50%;
+            background-color: var(--light-white);
+            background-image: url('https://i.ibb.co/VpPdh8Xt/wix-1024x1024.webp');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-highlight {
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        /* Company Section */
+        .company-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+        
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .company-card {
+            background-color: var(--light-white);
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .company-card:nth-child(1) { animation-delay: 0.2s; }
+        .company-card:nth-child(2) { animation-delay: 0.4s; }
+        .company-card:nth-child(3) { animation-delay: 0.6s; }
+        .company-card:nth-child(4) { animation-delay: 0.8s; }
+        
+        .company-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: var(--box-shadow-gold);
+        }
+        
+        .company-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .service-card {
+            background-color: var(--light-white);
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .service-card:nth-child(1) { animation-delay: 0.3s; }
+        .service-card:nth-child(2) { animation-delay: 0.5s; }
+        .service-card:nth-child(3) { animation-delay: 0.7s; }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: var(--box-shadow-gold);
+        }
+        
+        .service-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .service-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .service-list li {
+            padding: 8px 0;
+            color: var(--gray);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .service-list li i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+        
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .product-card {
+            background-color: var(--light-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .product-card:nth-child(1) { animation-delay: 0.2s; }
+        .product-card:nth-child(2) { animation-delay: 0.4s; }
+        .product-card:nth-child(3) { animation-delay: 0.6s; }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: var(--box-shadow-gold);
+        }
+        
+        .product-img {
+            height: 200px;
+            background-color: var(--dark-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold);
+            font-size: 3rem;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+        
+        .product-content {
+            padding: 25px;
+        }
+        
+        .product-price {
+            color: var(--gold);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+        
+        /* Courses Section */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .course-card {
+            background-color: var(--light-white);
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .course-card:nth-child(1) { animation-delay: 0.2s; }
+        .course-card:nth-child(2) { animation-delay: 0.4s; }
+        .course-card:nth-child(3) { animation-delay: 0.6s; }
+        .course-card:nth-child(4) { animation-delay: 0.8s; }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: var(--box-shadow-gold);
+        }
+        
+        .course-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .courses-cta {
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        /* Projects Section - Auto Scrolling */
+        .projects-section {
+            padding: 80px 0;
+            background-color: var(--light-white);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .projects-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .projects-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+        
+        .projects-track {
+            display: flex;
+            gap: 25px;
+            width: max-content;
+        }
+        
+        .scroll-left {
+            animation: scrollLeft 60s linear infinite;
+        }
+        
+        .scroll-right {
+            animation: scrollRight 60s linear infinite;
+        }
+        
+        @keyframes scrollLeft {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        @keyframes scrollRight {
+            0% {
+                transform: translateX(-50%);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+        
+        .project-item {
+            flex: 0 0 280px;
+            background-color: var(--primary-white);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            animation: cardFloat 4s ease-in-out infinite;
+        }
+        
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .project-item:nth-child(2) { animation-delay: 0.2s; }
+        .project-item:nth-child(3) { animation-delay: 0.4s; }
+        .project-item:nth-child(4) { animation-delay: 0.6s; }
+        .project-item:nth-child(5) { animation-delay: 0.8s; }
+        .project-item:nth-child(6) { animation-delay: 1s; }
+        .project-item:nth-child(7) { animation-delay: 1.2s; }
+        .project-item:nth-child(8) { animation-delay: 1.4s; }
+        .project-item:nth-child(9) { animation-delay: 1.6s; }
+        .project-item:nth-child(10) { animation-delay: 1.8s; }
+        
+        .project-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: var(--box-shadow-gold);
+        }
+        
+        .project-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: transform 0.5s ease;
+        }
+        
+        .project-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .project-item h3 {
+            margin: 12px 0;
+            font-size: 18px;
+            color: var(--pure-black);
+        }
+        
+        .visit-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--gold);
+            color: #000000;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .visit-btn:hover {
+            background: var(--light-gold);
+            transform: translateY(-3px);
+        }
+        
+        /* Policy Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background-color: var(--primary-white);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .modal-close:hover {
+            color: var(--gold);
+        }
+        
+        .modal-title {
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--light-white);
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .footer-main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--gold);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+        
+        .footer-about p {
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+        
+        .footer-contact-info {
+            list-style: none;
+        }
+        
+        .footer-contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-contact-info i {
+            color: var(--gold);
+            margin-right: 10px;
+            font-size: 1.1rem;
+            margin-top: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--dark-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--pure-black);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--gold);
+            color: #000000;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+        }
+        
+        .copyright {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .footer-bottom-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: var(--gold);
+        }
+        
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.8rem;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                margin-bottom: 50px;
+            }
+            
+            .hero-btns {
+                justify-content: center;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .project-item {
+                flex: 0 0 250px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-white);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            section {
+                padding: 80px 0;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .projects-track {
+                gap: 20px;
+            }
+            
+            .project-item {
+                flex: 0 0 220px;
+            }
+            
+            .scroll-left, .scroll-right {
+                animation-duration: 40s;
+            }
+            
+            .header-right {
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .profile-photo {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .profile-photo:before {
+                width: 260px;
+                height: 260px;
+            }
+            
+            .project-item {
+                flex: 0 0 200px;
+            }
+            
+            .project-item h3 {
+                font-size: 16px;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .scroll-left, .scroll-right {
+                animation-duration: 30s;
+            }
+            
+            .theme-toggle span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">Waqas<span>Ali</span></a>
+            
+            <div class="header-right">
+                <div class="theme-toggle" id="themeToggle">
+                    <span>Dark Mode</span>
+                    <div class="toggle-switch"></div>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav>
+                    <ul id="navMenu">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#company">Company</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero section-dark" id="home">
+        <div class="container hero-container">
+            <div class="hero-content fade-in">
+                <h1>Waqas Ali</h1>
+                <p class="hero-subtitle">Founder & CEO of Logics Byte</p>
+                <p>Entrepreneur | Business Consultant | Technical Trainer</p>
+                <p>Transforming businesses through technology and strategic innovation. Offering premium IT solutions, business consultancy, and professional training.</p>
+                <div class="hero-btns">
+                    <a href="#contact" class="btn btn-primary">Hire Me</a>
+                    <a href="#services" class="btn btn-secondary">Explore Services</a>
+                    <a href="#products" class="btn btn-secondary">View Products</a>
+                </div>
+            </div>
+            <div class="hero-image fade-in">
+                <div class="profile-photo"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section-light" id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I am the <span class="about-highlight">Founder & CEO of Logics Byte</span> — a leading software house. I'm a passionate entrepreneur, business consultant, and technical trainer. On WaqasAli.pk, I share profitable business ideas, valuable business tips, and offer technical trainings to help individuals and startups grow successfully.</p>
+                    <p>I conduct professional courses designed to equip people with the right skills for freelancing, entrepreneurship, and career growth.</p>
+                    <p>With over a decade of experience in the tech industry, I've helped hundreds of businesses transform digitally and scale their operations through innovative solutions and strategic consulting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Section -->
+    <section class="company section-dark" id="company">
+        <div class="container">
+            <div class="company-intro">
+                <h2>Logics Byte</h2>
+                <p>A premier technology solutions provider specializing in digital transformation, custom software development, and IT consulting for businesses of all sizes.</p>
+            </div>
+            <div class="company-grid">
+                <div class="company-card">
+                    <div class="company-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>IT & Tech Solutions</h3>
+                    <p>Comprehensive technology solutions tailored to your business needs, from infrastructure to cutting-edge applications.</p>
+                </div>
+                <div class="company-card">
+                    <div class="company-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Software & App Development</h3>
+                    <p>Custom web and mobile applications built with modern technologies to drive business growth and efficiency.</p>
+                </div>
+                <div class="company-card">
+                    <div class="company-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Branding & Digital Transformation</h3>
+                    <p>Strategic branding and digital transformation services to elevate your business in the digital marketplace.</p>
+                </div>
+                <div class="company-card">
+                    <div class="company-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Custom Automation & IT Consulting</h3>
+                    <p>Streamline operations with custom automation solutions and expert IT consulting to optimize business processes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section-light" id="services">
+        <div class="container">
+            <h2>Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Tech & IT Services</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Web Development</li>
+                        <li><i class="fas fa-check"></i> App Development</li>
+                        <li><i class="fas fa-check"></i> eCommerce Stores</li>
+                        <li><i class="fas fa-check"></i> Business Automation</li>
+                        <li><i class="fas fa-check"></i> IT Consultancy</li>
+                        <li><i class="fas fa-check"></i> Software Development</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Branding & Digital Presence</h3>
+                    <p>Comprehensive digital branding strategies to establish and grow your online presence, from social media to complete digital transformation.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Business Promotion</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Promote Your Business</li>
+                        <li><i class="fas fa-check"></i> Boost Your Business</li>
+                        <li><i class="fas fa-check"></i> Social Media Campaigns</li>
+                        <li><i class="fas fa-check"></i> Marketing Strategies</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products section-dark" id="products">
+        <div class="container">
+            <h2>Premium Products</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Premium Watch 1">
+                    </div>
+                    <div class="product-content">
+                        <h3>Luxury Chronograph Watch</h3>
+                        <p>Swiss-made automatic movement with sapphire crystal and premium leather strap.</p>
+                        <div class="product-price">$1,850</div>
+                        <a href="#" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1547996160-81f6bc9b7f5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Premium Watch 2">
+                    </div>
+                    <div class="product-content">
+                        <h3>Executive Gold Edition</h3>
+                        <p>18k gold-plated timepiece with diamond markers and waterproof up to 100m.</p>
+                        <div class="product-price">$3,250</div>
+                        <a href="#" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Premium Watch 3">
+                    </div>
+                    <div class="product-content">
+                        <h3>Royal Heritage Limited</h3>
+                        <p>Limited edition masterpiece with tourbillon movement and handcrafted details.</p>
+                        <div class="product-price">$12,500</div>
+                        <a href="#" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses section-light" id="courses">
+        <div class="container">
+            <h2>Courses & Trainings</h2>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Freelancing Skills</h3>
+                    <p>Master the art of freelancing from finding clients to managing projects and scaling your independent career.</p>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Entrepreneurship</h3>
+                    <p>Learn how to start, manage, and grow a successful business with proven strategies and frameworks.</p>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Technical Trainings</h3>
+                    <p>Hands-on training in modern technologies, programming languages, and development frameworks.</p>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Professional Skill-Building</h3>
+                    <p>Comprehensive programs designed to enhance your professional skills and career prospects.</p>
+                </div>
+            </div>
+            <div class="courses-cta">
+                <a href="#" class="btn btn-primary">Explore All Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <div class="projects-header">
+                <h2>Our Projects</h2>
+                <p>Showcasing successful implementations and solutions delivered by Logics Byte</p>
+            </div>
+            
+            <!-- First Row: Scroll Left -->
+            <div class="projects-container">
+                <div class="projects-track scroll-left" id="scrollLeft">
+                    <!-- 1 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/Untitled-design-52.png">
+                        <h3>The Maintainers</h3>
+                        <a href="http://themaintainers.com.pk/" target="_blank" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 2 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/FB_IMG_1698179482559-1-1.jpg">
+                        <h3>Naina Beauty Salon</h3>
+                        <a href="https://nainabeautysalon.com/" target="_blank" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 3 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/0353d325-3635-4a58-a791-65c31a30b53d.png">
+                        <h3>Hussain Family Tours</h3>
+                        <a href="https://hussainfamilytours.com.pk/" target="_blank" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 4 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2025/06/Untitled-design-1-1024x1024.jpg">
+                        <h3>Centre For Domestic Abuse</h3>
+                        <a href="https://centrefordomesticabuse.co.uk/" target="_blank" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 5 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2025/06/Untitled-design-2-1024x1024.jpg">
+                        <h3>Radu Taxi Services</h3>
+                        <a href="https://radutaxiservices.co.uk/" target="_blank" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 6 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2025/06/Untitled-design-3-1024x1024.jpg">
+                        <h3>Woods Bee Co</h3>
+                        <a href="https://woodsbeeco.com/" target="_blank" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 7 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2025/06/Untitled-design-5-1024x1024.jpg">
+                        <h3>Wisdom Pvt Tuitions</h3>
+                        <a href="https://wisdompvttuitions.com/" target="_blank" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 8 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/06/Ingoude-Company.png">
+                        <h3>God First CCCD</h3>
+                        <a href="https://godfirstcccd.org/" target="_blank" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 9 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/07/THE-LEARNING-SCHOOL-LOGO-2.png">
+                        <h3>AndFun Business</h3>
+                        <a href="https://andfunbusiness.com/" target="_blank" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 10 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/07/Untitled-design-81.png">
+                        <h3>Sargodha Cleaning Services</h3>
+                        <a href="https://sargodhacleaningservices.com/" target="_blank" class="visit-btn">Visit Site</a>
+                    </div>
+                    
+                    <!-- Duplicate for seamless scrolling -->
+                    <!-- 1 Duplicate -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/Untitled-design-52.png">
+                        <h3>The Maintainers</h3>
+                        <a href="http://themaintainers.com.pk/" target="_blank" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 2 Duplicate -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/FB_IMG_1698179482559-1-1.jpg">
+                        <h3>Naina Beauty Salon</h3>
+                        <a href="https://nainabeautysalon.com/" target="_blank" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 3 Duplicate -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/0353d325-3635-4a58-a791-65c31a30b53d.png">
+                        <h3>Hussain Family Tours</h3>
+                        <a href="https://hussainfamilytours.com.pk/" target="_blank" class="visit-btn">Visit Site</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Second Row: Scroll Right -->
+            <div class="projects-container" style="margin-top: 30px;">
+                <div class="projects-track scroll-right" id="scrollRight">
+                    <!-- 11 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/Untitled-design-53.png">
+                        <h3>Project Title</h3>
+                        <a href="#" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 12 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/Untitled-design-45-1.png">
+                        <h3>Project Title</h3>
+                        <a href="#" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 13 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/an-4-1.png">
+                        <h3>Project Title</h3>
+                        <a href="#" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 14 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/Untitled-design-41.png">
+                        <h3>Project Title</h3>
+                        <a href="#" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 15 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/Untitled-design-42.png">
+                        <h3>Project Title</h3>
+                        <a href="#" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 16 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/06/THE-TIME-POINT-2.png">
+                        <h3>Project Title</h3>
+                        <a href="#" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 17 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/06/DIGITAL-MARKETING-1.png">
+                        <h3>Project Title</h3>
+                        <a href="#" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 18 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/M-1-1-1024x1024.png">
+                        <h3>Project Title</h3>
+                        <a href="#" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 19 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/08/Blue-Illustration-University-Circle-Brand-Logo.png">
+                        <h3>Project Title</h3>
+                        <a href="#" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 20 -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/09/PROFESSIONAL-GRAPHICS-DESGING-WITH-CANVA-PRO-2-1024x1024.png">
+                        <h3>Project Title</h3>
+                        <a href="#" class="visit-btn">Visit Site</a>
+                    </div>
+                    
+                    <!-- Duplicate for seamless scrolling -->
+                    <!-- 11 Duplicate -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/Untitled-design-53.png">
+                        <h3>Project Title</h3>
+                        <a href="#" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 12 Duplicate -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/Untitled-design-45-1.png">
+                        <h3>Project Title</h3>
+                        <a href="#" class="visit-btn">Visit Site</a>
+                    </div>
+
+                    <!-- 13 Duplicate -->
+                    <div class="project-item">
+                        <img src="https://logicsbyte.com/wp-content/uploads/2024/05/an-4-1.png">
+                        <h3>Project Title</h3>
+                        <a href="#" class="visit-btn">Visit Site</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-col footer-about">
+                    <h3>Waqas Ali</h3>
+                    <p>Founder & CEO of Logics Byte. Passionate entrepreneur, business consultant, and technical trainer helping businesses grow through technology and innovation.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Me</a></li>
+                        <li><a href="#company">Logics Byte</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#products">Premium Products</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-contact-info">
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Phone 1</strong>
+                                <p>+92 324 8483582</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Phone 2</strong>
+                                <p>+92 306 1814254</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                <p>info@logicsbyte.com</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Address</strong>
+                                <p>Karachi, Pakistan</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Get In Touch</h3>
+                    <p>Ready to transform your business or learn new skills? Contact me directly for consultation and services.</p>
+                    <div style="margin-top: 20px;">
+                        <a href="mailto:info@logicsbyte.com" class="btn btn-primary">
+                            <i class="fas fa-envelope"></i> Email Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2025 Logics Byte. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: var(--gold);"></i> by Waqas Ali</p>
+                </div>
+                <div class="footer-bottom-links">
+                    <a id="privacyPolicy">Privacy Policy</a>
+                    <a id="termsOfService">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Policy Modals -->
+    <div class="modal-overlay" id="privacyModal">
+        <div class="modal">
+            <button class="modal-close" id="closePrivacy">&times;</button>
+            <h2 class="modal-title">Privacy Policy</h2>
+            <p><strong>Last Updated: December 2025</strong></p>
+            
+            <h3>1. Information We Collect</h3>
+            <p>We collect information that you provide directly to us, including when you contact us through our website, subscribe to our newsletter, or use our services. This may include your name, email address, phone number, and any other information you choose to provide.</p>
+            
+            <h3>2. How We Use Your Information</h3>
+            <p>We use the information we collect to:</p>
+            <ul>
+                <li>Provide, maintain, and improve our services</li>
+                <li>Respond to your comments, questions, and requests</li>
+                <li>Send you technical notices, updates, and support messages</li>
+                <li>Communicate with you about products, services, and events</li>
+                <li>Monitor and analyze trends, usage, and activities</li>
+            </ul>
+            
+            <h3>3. Information Sharing</h3>
+            <p>We do not share, sell, or transfer your personal information to third parties except in the following circumstances:</p>
+            <ul>
+                <li>With your consent</li>
+                <li>To comply with legal obligations</li>
+                <li>To protect and defend our rights and property</li>
+                <li>With service providers who assist in our operations</li>
+            </ul>
+            
+            <h3>4. Data Security</h3>
+            <p>We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.</p>
+            
+            <h3>5. Your Rights</h3>
+            <p>You have the right to access, correct, or delete your personal information. You may also object to or restrict certain processing of your data. To exercise these rights, please contact us at info@logicsbyte.com.</p>
+            
+            <h3>6. Changes to This Policy</h3>
+            <p>We may update this privacy policy from time to time. We will notify you of any changes by posting the new policy on this page and updating the "Last Updated" date.</p>
+            
+            <h3>7. Contact Us</h3>
+            <p>If you have any questions about this Privacy Policy, please contact us at:</p>
+            <p>Email: info@logicsbyte.com<br>
+            Phone: +92 324 8483582<br>
+            Address: Karachi, Pakistan</p>
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="termsModal">
+        <div class="modal">
+            <button class="modal-close" id="closeTerms">&times;</button>
+            <h2 class="modal-title">Terms of Service</h2>
+            <p><strong>Last Updated: December 2025</strong></p>
+            
+            <h3>1. Acceptance of Terms</h3>
+            <p>By accessing and using the services provided by Waqas Ali (Logics Byte), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.</p>
+            
+            <h3>2. Services Description</h3>
+            <p>Logics Byte provides IT services, business consultancy, technical training, and product sales. We reserve the right to modify, suspend, or discontinue any aspect of our services at any time.</p>
+            
+            <h3>3. User Responsibilities</h3>
+            <p>You agree to:</p>
+            <ul>
+                <li>Provide accurate and complete information</li>
+                <li>Use our services only for lawful purposes</li>
+                <li>Not interfere with or disrupt the services</li>
+                <li>Not attempt to gain unauthorized access to our systems</li>
+            </ul>
+            
+            <h3>4. Intellectual Property</h3>
+            <p>All content, trademarks, logos, and intellectual property on this website are owned by Waqas Ali (Logics Byte) unless otherwise stated. You may not use, reproduce, or distribute any content without our prior written permission.</p>
+            
+            <h3>5. Payment and Refunds</h3>
+            <p>For paid services and products:</p>
+            <ul>
+                <li>All prices are in USD unless otherwise stated</li>
+                <li>Payment must be made in full before services are rendered</li>
+                <li>Refund policies vary by service and will be communicated separately</li>
+                <li>Custom development projects require a deposit before work begins</li>
+            </ul>
+            
+            <h3>6. Limitation of Liability</h3>
+            <p>To the maximum extent permitted by law, Logics Byte shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our services.</p>
+            
+            <h3>7. Governing Law</h3>
+            <p>These Terms shall be governed by and construed in accordance with the laws of Pakistan, without regard to its conflict of law provisions.</p>
+            
+            <h3>8. Changes to Terms</h3>
+            <p>We reserve the right to modify these terms at any time. Your continued use of our services after any changes constitutes acceptance of the modified terms.</p>
+            
+            <h3>9. Contact Information</h3>
+            <p>For any questions regarding these Terms of Service, please contact us at:</p>
+            <p>Email: info@logicsbyte.com<br>
+            Phone: +92 324 8483582<br>
+            Address: Karachi, Pakistan</p>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/923248483582?text=Hi%20Waqas%2C%20I%20found%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or default to light
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const theme = body.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '15px 0';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.padding = '20px 0';
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+        
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('.company-card, .service-card, .product-card, .course-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Projects auto-scroll pause on hover
+        const projectsTracks = document.querySelectorAll('.projects-track');
+        
+        projectsTracks.forEach(track => {
+            track.addEventListener('mouseenter', () => {
+                track.style.animationPlayState = 'paused';
+            });
+            
+            track.addEventListener('mouseleave', () => {
+                track.style.animationPlayState = 'running';
+            });
+        });
+        
+        // Policy Modals
+        const privacyModal = document.getElementById('privacyModal');
+        const termsModal = document.getElementById('termsModal');
+        const privacyLink = document.getElementById('privacyPolicy');
+        const termsLink = document.getElementById('termsOfService');
+        const closePrivacy = document.getElementById('closePrivacy');
+        const closeTerms = document.getElementById('closeTerms');
+        
+        privacyLink.addEventListener('click', () => {
+            privacyModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        termsLink.addEventListener('click', () => {
+            termsModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closePrivacy.addEventListener('click', () => {
+            privacyModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        closeTerms.addEventListener('click', () => {
+            termsModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modals when clicking outside
+        [privacyModal, termsModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+        
+        // Initialize all animations
+        document.addEventListener('DOMContentLoaded', () => {
+            // Trigger animations for elements in viewport on load
+            const animatedElements = document.querySelectorAll('.company-card, .service-card, .product-card, .course-card');
+            animatedElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.style.animationPlayState = 'running';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
